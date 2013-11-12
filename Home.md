@@ -5,4 +5,13 @@ Once you have that going, learn how to create a [[Jenkins Moodle job]]
 
 ## Behat
 
+### Setting up a local Behat environment
+
+Run the Moodle Behat scripts on your local development environment.
+
+* [[Behat for Mac]]
+* [[Behat for Ubuntu]]
+* [[Behat for Windows]]
+
 ## Selenium
+
