@@ -23,8 +23,10 @@ cd ~
 mkdir sites
 cd sites
 git clone git@github.com:ucla/moodle.git
-mkdir moodledata
-chmod 777 moodledata
+sudo mkdir /opt
+cd /opt
+sudo mkdir moodledata
+sudo chmod 777 moodledata
 sudo chown www-data:www-data moodledata
 ```
 
@@ -39,3 +41,48 @@ Alias /moodle /home/alfonso/sites/moodle
 ```
 
 Note that there are NO slashes at the end of those paths.  Also note that your home folder will likely have a different name.  After you save the file, restart Apache with `sudo service apache2 restart`.  You will now be able to access this site on `localhost/moodle`.
+
+### Setting up Moodle
+
+You will need to set up a database and config file.  I've found it easier to simply import a pre-loaded database dump than to have Moodle go through the install process.  Here is a fine specimen: https://test.ccle.ucla.edu/vagrant/new_moodle_instance.sql
+
+That Moodle sql dump requires that your Moodle `config_private.php` file contains this salt `$CFG->passwordsaltmain = 'a_very_long_salt_string';`.  Your config should look something like:
+
+```php
+$CFG->wwwroot   = 'http://localhost/moodle';
+$CFG->dataroot  = '/opt/moodledata';
+$CFG->admin     = 'admin';
+$CFG->directorypermissions = 0777;
+$CFG->passwordsaltmain = 'a_very_long_salt_string';
+```
+
+The SQL dump is updated for Moodle 2.5.2, so if you're running that codebase you will not have to run any site upgrades.
+
+### Behat config
+
+You will need to add the following configs to your `config_private.php`:
+
+```sh
+$CFG->behat_prefix = 'bht_';
+$CFG->behat_dataroot = '/opt/moodledata/behat';
+$CFG->behat_switchcompletely = true;
+```
+
+### Installing composer
+
+To install composer, do the following:
+
+```sh
+cd ~/sites/moodle
+curl -sS http://getcomposer.org/installer
+```
+
+That's it!  Now switch Moodle to acceptance testing mode by running the following.  If this is the first time you run it, Composer will install all the dependencies required.
+
+```sh
+php admin/tool/behat/cli/init.php
+...
+...
+Acceptance tests environment enabled, to run the tests use:
+ vendor/bin/behat --config /opt/moodledata/behat/behat/behat.yml
+```
