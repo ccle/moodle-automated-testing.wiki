@@ -1,4 +1,4 @@
-## Setting up Behat for Windows 7+
+## Setting up Behat for Windows 7
 
 These instructions were created for Windows 7, but it's highly likely that everything applies to Windows 8.  To get started, you'll need to get a pre-packaged version of [Moodle 2.5+ with XAMPP](http://download.moodle.org/windows).  This contains a zip file with everything you need to get Moodle 2.5 running.  After you extract the file you can run the `Start Moodle.exe` file and that will load everything you need.  
 
@@ -29,15 +29,14 @@ This assumes that you have created a folder called `www` inside the `server` fol
 
 Go to your `server/www` folder and clone a copy of the Moodle project with `git clone git@github.com:ucla/moodle.git`.  You can now access this instance of Moodle with `localhost\moodle`.
 
-
 You will need to set up a database and config file.  I've found it easier to simply import a pre-loaded database dump than to have Moodle go through the install process.  Here is a fine specimen: https://test.ccle.ucla.edu/vagrant/new_moodle_instance.sql.  Download that file into your `server` folder.
 
 #### Loading the SQL dump
 
-Open a Git Bash instance in the `server` folder.  Type the following:
+Open a Git Bash instance in the `server` folder.  Type the following commands that follow the `mysql>` prompt:
 
 ```bash
-mysql/bin/mysql -u root -p
+$ mysql/bin/mysql -u root -p
 Enter password:
 [ Press Enter ]
 Welcome to the MySQL Monitor...
@@ -65,7 +64,11 @@ Go to your `server/www` folder.  Open up Git Bash in that context and type in th
 ```sh
 ln -s local/ucla/config/shared_dev_moodle-config.php config.php
 touch cofing_private.php
+cd ..
+mkdir moodledata
 ```
+
+We've created the Moodle `config.php` and `config_private.php`, as well as the `moodledata` dir that Moodle expects.  Notice that `moodledata` is created in the `www` folder.  Also notice that in your `config_private.php`, you will need to specify a full windows path to that folder.
 
 Edit your config private and put in the following: 
 
@@ -80,7 +83,7 @@ $CFG->dbuser = 'moodle';
 $CFG->dbpass = 'test';
 
 $CFG->wwwroot = 'http://localhost/moodle';
-$CFG->dataroot = '/moodledata';
+$CFG->dataroot = 'C:/pathTo/server/www/moodledata';
 
 // Default salt to use if you are using the sample database dump at
 // https://test.ccle.ucla.edu/vagrant/new_moodle_instance.sql
@@ -100,7 +103,31 @@ $_dirroot_ = dirname(realpath(__FILE__)) . '/../../..';
 $_dirroot_ = dirname(realpath(__FILE__));
 ```
 
-Now you should be able to load
+Now you should be able to load the site on `localhost/moodle`.
+
+### Behat environment
+
+You will need to get Composer in order to run Behat.  To do this, type the following into your Git Bash console.  Assuming you're in your `moodle` folder:
+
+```bash
+curl -sS http://getcomposer.org/installer | php
+``
+
+If all works, you'll see a `Composer successfully installed to C:/...` message.  Now you need to initialize your Behat environment in Moodle.  Add the following lines to your `config_private.php`:
+
+```php
+$CFG->behat_prefix = 'bht_';
+$CFG->behat_dataroot = $CFG->dataroot . '/behat';
+$CFG->behat_switchcompletely = true;
+```
+
+Go back to your console and initialize the Behat environment with:
+
+```sh
+php admin/tool/behat/cli/init.php
+```
+
+The first time around, this will download all the dependencies and build the tables that will be used for the Behat environment.  You might have to wait a while...
 
 ### Selenium server
 
