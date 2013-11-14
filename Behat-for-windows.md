@@ -29,6 +29,7 @@ This assumes that you have created a folder called `www` inside the `server` fol
 
 Go to your `server/www` folder and clone a copy of the Moodle project with `git clone git@github.com:ucla/moodle.git`.  You can now access this instance of Moodle with `localhost\moodle`.
 
+
 You will need to set up a database and config file.  I've found it easier to simply import a pre-loaded database dump than to have Moodle go through the install process.  Here is a fine specimen: https://test.ccle.ucla.edu/vagrant/new_moodle_instance.sql.  Download that file into your `server` folder.
 
 #### Loading the SQL dump
@@ -43,6 +44,10 @@ Welcome to the MySQL Monitor...
 ...
 mysql>
 mysql> CREATE DATABASE moodle DEFAULT CHARACTER SET utf8 COLLATE utf8_unicode_ci;
+Query OK, 1 row affected (0.00 sec)
+mysql> GRANT ALL PRIVILEGES ON moodle.* TO 'moodle'@'localhost' IDENTIFIED BY 'test'; 
+Query OK, 1 row affected (0.00 sec)
+mysql> FLUSH PRIVILEGES;
 Query OK, 1 row affected (0.00 sec)
 mysql> use moodle
 Dtabase changed
@@ -64,17 +69,39 @@ touch cofing_private.php
 
 Edit your config private and put in the following: 
 
-That Moodle sql dump requires that your Moodle `config_private.php` file contains this salt `$CFG->passwordsaltmain = 'a_very_long_salt_string';`.  Your config should look something like:
-
 ```php
-$CFG->wwwroot   = 'http://localhost/moodle';
-$CFG->dataroot  = '/opt/moodledata';
-$CFG->admin     = 'admin';
-$CFG->directorypermissions = 0777;
+<?php
+// Private moodle configuration file
+
+// sensitive db details
+$CFG->dbhost = 'localhost';
+$CFG->dbname = 'moodle';
+$CFG->dbuser = 'moodle';
+$CFG->dbpass = 'test';
+
+$CFG->wwwroot = 'http://localhost/moodle';
+$CFG->dataroot = '/moodledata';
+
+// Default salt to use if you are using the sample database dump at
+// https://test.ccle.ucla.edu/vagrant/new_moodle_instance.sql
 $CFG->passwordsaltmain = 'a_very_long_salt_string';
+
 ```
 
 The SQL dump is updated for Moodle 2.5.2, so if you're running that codebase you will not have to run any site upgrades.
+
+#### Some Windows quirks
+
+When we created the symlink with `ln -s ...`, Windows did not really create a symlink, but instead copied the file.  Our custom `config.php` needs to be modified to reflect that.  Edit your `config.php` file and change the following:
+
+```php
+$_dirroot_ = dirname(realpath(__FILE__)) . '/../../..'; 
+// into
+$_dirroot_ = dirname(realpath(__FILE__));
+```
+
+Now you should be able to load
+
 ### Selenium server
 
 Get the [standalone Selenium server](http://www.seleniumhq.org/download/).  This requires you to have Java on your system.  If you've installed Git Bash, you'll be able to run the server like so (assuming  you open Git Bash in the folder containing the jar file):
