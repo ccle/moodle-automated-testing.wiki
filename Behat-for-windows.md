@@ -111,7 +111,7 @@ You will need to get Composer in order to run Behat.  To do this, type the follo
 
 ```bash
 curl -sS http://getcomposer.org/installer | php
-``
+```
 
 If all works, you'll see a `Composer successfully installed to C:/...` message.  Now you need to initialize your Behat environment in Moodle.  Add the following lines to your `config_private.php`:
 
