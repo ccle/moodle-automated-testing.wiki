@@ -40,7 +40,7 @@ Now that you have a site in your home folder, you'll need to let Apache access i
 Alias /moodle /home/alfonso/sites/moodle
 ```
 
-Note that there are NO slashes at the end of those paths.  Also note that your home folder will likely have a different name.  After you save the file, restart Apache with `sudo service apache2 restart`.  You will now be able to access this site on `localhost/moodle`.
+Note that there are NO slashes at the end of those paths.  Also note that your home folder will likely have a different name.  After you save the file, restart Apache with `sudo service apache2 restart`. You may see the error `AH00558: apache2: Could not reliably determine the server's fully qualified domain name...`, but this is just a warning. As long as you receive an [OK] message, you will now be able to access this site on `localhost/moodle`.
 
 ### Setting up Moodle
 
