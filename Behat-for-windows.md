@@ -6,6 +6,10 @@ These instructions were created for Windows 7, but it's highly likely that every
 
 You will also need [git for Windows](http://git-scm.com/downloads).  You will need this to clone our UCLA repo, but also to install Git Bash, a command line environment that we'll use to run the behat scripts and selenium server.  When you install make sure to enable the 'Git Bash in context menu' option.  This will let you 'right-click' on any folder and start Git Bash in that context.  Also allow Git Bash to be added to your Windows Path.
 
+#### Set up your Github keys
+
+In order to clone our repo, you'll need to set up Git Bash with your Github keys.  This is pretty standard and very well documented in the [Github setup page](https://help.github.com/articles/set-up-git).
+
 ### Configuring your server 
 
 You will now need to get your hands a little dirty.  We'll be changing the the document root of the apache server so that we can load our custom version of Moodle.  in your `server` folder find the following file: `apache/conf/httpd.conf`.  You will have to edit this file in two locations to change the document root so that we point to a folder called `www` instead of `moodle`.
@@ -19,10 +23,58 @@ DocumentRoot "C:/Users/PathTo/MoodleWindowsInstaller-latest-25/server/www"
 <Directory "C:/Users/PathTo/MoodleWindowsInstaller-latest-25/server/www">
 ```
 
-This assumes that you have a folder `www` inside the `server` folder.  Save the changes and restart the server.  If you go to `localhost`, you will see a blank page instead of the pre-loaded vanilla Moodle.
+This assumes that you have created a folder called `www` inside the `server` folder.  Save the changes and restart the server.  If you go to `localhost`, you will see a blank page instead of the pre-loaded vanilla Moodle.
 
-### Setting up 
+### Setting up Moodle
 
+Go to your `server/www` folder and clone a copy of the Moodle project with `git clone git@github.com:ucla/moodle.git`.  You can now access this instance of Moodle with `localhost\moodle`.
+
+You will need to set up a database and config file.  I've found it easier to simply import a pre-loaded database dump than to have Moodle go through the install process.  Here is a fine specimen: https://test.ccle.ucla.edu/vagrant/new_moodle_instance.sql.  Download that file into your `server` folder.
+
+#### Loading the SQL dump
+
+Open a Git Bash instance in the `server` folder.  Type the following:
+
+```bash
+mysql/bin/mysql -u root -p
+Enter password:
+[ Press Enter ]
+Welcome to the MySQL Monitor...
+...
+mysql>
+mysql> CREATE DATABASE moodle DEFAULT CHARACTER SET utf8 COLLATE utf8_unicode_ci;
+Query OK, 1 row affected (0.00 sec)
+mysql> use moodle
+Dtabase changed
+mysql> source new_moodle_instance.sql
+... Query OK, ...
+mysql> exit
+```
+
+Congratulations!  You've just created a new Moodle instance.
+
+#### Creating your configs
+
+Go to your `server/www` folder.  Open up Git Bash in that context and type in the following:
+
+```sh
+ln -s local/ucla/config/shared_dev_moodle-config.php config.php
+touch cofing_private.php
+```
+
+Edit your config private and put in the following: 
+
+That Moodle sql dump requires that your Moodle `config_private.php` file contains this salt `$CFG->passwordsaltmain = 'a_very_long_salt_string';`.  Your config should look something like:
+
+```php
+$CFG->wwwroot   = 'http://localhost/moodle';
+$CFG->dataroot  = '/opt/moodledata';
+$CFG->admin     = 'admin';
+$CFG->directorypermissions = 0777;
+$CFG->passwordsaltmain = 'a_very_long_salt_string';
+```
+
+The SQL dump is updated for Moodle 2.5.2, so if you're running that codebase you will not have to run any site upgrades.
 ### Selenium server
 
 Get the [standalone Selenium server](http://www.seleniumhq.org/download/).  This requires you to have Java on your system.  If you've installed Git Bash, you'll be able to run the server like so (assuming  you open Git Bash in the folder containing the jar file):
