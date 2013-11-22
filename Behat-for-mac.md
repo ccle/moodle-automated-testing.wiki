@@ -7,7 +7,7 @@ Go to [Moodle4Mac](http://download.moodle.org/macosx/) and download the MAMP ver
 
 ### Adding PHP and MySQL to path
 
-To make it easier to access MAMP's PHP and MySQL binaries via command line, we'll add them to our system path.  This is so that you can type `php foobar.php` instead of `/Applications/MAMP/bin/php/php5.4.10/bin/php foobar.php` while you're running your Behat scripts.  In your `~/.bash_profile` add the following:
+To make it easier to access MAMP's PHP and MySQL binaries via command line, we'll add them to our system path.  This is so that you can type `php foobar.php` instead of `/Applications/MAMP/bin/php/php5.4.10/bin/php foobar.php` while you're running your Behat scripts.  In your `~/.bash_profile` ([you may need to create it](https://discussions.apple.com/message/20528074#20528074)) add the following:
 
 ```bash
 export PATH=/Applications/MAMP/Library/bin/:/Applications/MAMP/bin/php/php5.4.10/bin/:$PATH  
