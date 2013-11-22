@@ -39,40 +39,54 @@ If you are having issues, here is some reference material: http://www.metaltoad.
 
 Right now, you can access vanilla Moodle via the default location `http://localhost:8888/moodle`, but we want to run our custom code, so we'll add a link to our own code. 
 
-1. Create a `Sites` folder, clone our Moodle code and set up the `moodledata` dir in the MAMP directory.
+1. Create a `Sites` folder, clone our Moodle code and set up the data dir in the MAMP directory.
 
 ```sh
 mkdir ~/Sites
 cd ~/Sites
 git clone git@github.com:ucla/moodle.git ccle
-mkdir /Applications/MAMP/data/ccle
-chmod 777 /Applications/MAMP/data/ccle
+mkdir -m 777 /Applications/MAMP/data/ccle
+mkdir -m 777 /Applications/MAMP/data/behat
 ```
 
 2. Link the newly created Moodle code to MAMP.
 
 ```sh
-ln -s /Applications/MAMP/ccle ~/Sites/ccle
+ln -s ~/Sites/ccle /Applications/MAMP/ccle
 ```
 
-3. Set up a database and config file by importing a pre-loaded database dump. Follow the instructions listed at: [https://github.com/rlorenzo/puppet-lamp](https://github.com/rlorenzo/puppet-lamp). 
-	* Follow directions for "Pre-moodle install", but substitute "moodle" for "ccle".
-	* Follow directions for "Setup CCLE version of Moodle", but set the following for your config_private.php file:
-	```php
+3. Setup the configuration file for Moodle.
+
+```sh
+cd ~/Sites/ccle
+ln -s local/ucla/config/shared_dev_moodle-config.php config.php
+cp -p config_private-dist.php config_private.php
+```
+
+4. Edit `config_private.php` and set/add the following:
+
+```php
+$CFG->dbname    = 'ccle';
 $CFG->wwwroot   = 'http://localhost:8888/ccle';
 $CFG->dataroot  = '/Applications/MAMP/data/ccle';
-	```
+```
 
-4. Now you have a local Moodle instance that you can access via `http://localhost:8888/ccle`, while still being able to access vanilla Moodle at `http://localhost:8888/moodle`.  
+5. Create the `ccle` database.
 
+```sh
+mysql -u root --password=root --execute="CREATE DATABASE ccle DEFAULT CHARACTER SET utf8 COLLATE utf8_bin;"
+mysql -u root --password=root --execute="GRANT ALL PRIVILEGES ON ccle.* TO 'ccle'@'localhost' IDENTIFIED BY 'test'; FLUSH PRIVILEGES;"
+```
 
-### Moodle confg
+6. Go to `http://localhost:8888/ccle/install.php` and install Moodle. Once installed, you can start using your new Moodle instance via `http://localhost:8888/ccle`, while still being able to access vanilla Moodle at `http://localhost:8888/moodle`.  
+
+### Post install configuration
 
 Assuming you have a site that's now working, add the following to your `config_private.php`:
 
 ```php
 $CFG->behat_prefix = 'bht_';
-$CFG->behat_dataroot = '/Applications/MAMP/data/ccle/behat';
+$CFG->behat_dataroot = '/Applications/MAMP/data/behat';
 $CFG->behat_switchcompletely = true;
 ```
 
