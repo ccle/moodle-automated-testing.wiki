@@ -37,9 +37,9 @@ If you are having issues, here is some reference material: http://www.metaltoad.
 
 ### Setting up Moodle
 
-You can access vanilla Moodle via the default port `localhost:8888`, but we want to run our custom code, so we'll tweak MAMP's preferences to change Apache's document root.  Open your MAMP preferences and select the `Apache` tab.  Change your document root to something that's more easily accessible, perhaps in your home folder like `/Users/alfonso/Sites`.
+Right now, you can access vanilla Moodle via the default location `http://localhost:8888`, but we want to run our custom code, so we'll tweak MAMP's preferences to change . 
 
-We'll  create a `Sites` folder, clone our Moodle code and set up the `moodledata` dir.  
+First, we'll  create a `Sites` folder, clone our Moodle code and set up the `moodledata` dir.  
 
 ```sh
 mkdir ~/Sites
@@ -48,6 +48,8 @@ git clone git@github.com:ucla/moodle.git
 mkdir moodledata
 chmod 777 moodledata
 ```
+
+Then change MAMP's Apache's document root preference by going to the MAMP application and clicking on "Preferences". Select the `Apache` tab.  Change the "Document Root" to the `Sites` folder created earlier, for example `/Users/alfonso/Sites`.
 
 You will now have a local Moodle instance that you can access via `localhost:8888/moodle`.  You will need to set up a database and config file.  I've found it easier to simply import a pre-loaded database dump than to have Moodle go through the install process.  Here is a fine specimen: https://test.ccle.ucla.edu/vagrant/new_moodle_instance.sql
 
