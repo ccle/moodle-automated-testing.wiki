@@ -37,33 +37,34 @@ If you are having issues, here is some reference material: http://www.metaltoad.
 
 ### Setting up Moodle
 
-Right now, you can access vanilla Moodle via the default location `http://localhost:8888`, but we want to run our custom code, so we'll tweak MAMP's preferences to change . 
+Right now, you can access vanilla Moodle via the default location `http://localhost:8888/moodle`, but we want to run our custom code, so we'll add a link to our own code. 
 
-First, we'll  create a `Sites` folder, clone our Moodle code and set up the `moodledata` dir.  
+1. Create a `Sites` folder, clone our Moodle code and set up the `moodledata` dir in the MAMP directory.
 
 ```sh
 mkdir ~/Sites
 cd ~/Sites
-git clone git@github.com:ucla/moodle.git
-mkdir moodledata
-chmod 777 moodledata
+git clone git@github.com:ucla/moodle.git ccle
+mkdir /Applications/MAMP/data/ccle
+chmod 777 /Applications/MAMP/data/ccle
 ```
 
-Then change MAMP's Apache's document root preference by going to the MAMP application and clicking on "Preferences". Select the `Apache` tab.  Change the "Document Root" to the `Sites` folder created earlier, for example `/Users/alfonso/Sites`.
+2. Link the newly created Moodle code to MAMP.
 
-You will now have a local Moodle instance that you can access via `localhost:8888/moodle`.  You will need to set up a database and config file.  I've found it easier to simply import a pre-loaded database dump than to have Moodle go through the install process.  Here is a fine specimen: https://test.ccle.ucla.edu/vagrant/new_moodle_instance.sql
-
-That Moodle sql dump requires that your Moodle `config_private.php` file contains this salt `$CFG->passwordsaltmain = 'a_very_long_salt_string';`.  Your config should look something like:
-
-```php
-$CFG->wwwroot   = 'http://localhost:8888/moodle';
-$CFG->dataroot  = '/Users/alfonso/Sites/moodledata';
-$CFG->admin     = 'admin';
-$CFG->directorypermissions = 0777;
-$CFG->passwordsaltmain = 'a_very_long_salt_string';
+```sh
+ln -s /Applications/MAMP/ccle ~/Sites/ccle
 ```
 
-The SQL dump is updated for Moodle 2.5.2, so if you're running that codebase you will not have to run any site upgrades.
+3. Set up a database and config file by importing a pre-loaded database dump. Follow the instructions listed at: [https://github.com/rlorenzo/puppet-lamp](https://github.com/rlorenzo/puppet-lamp). 
+	* Follow directions for "Pre-moodle install", but substitute "moodle" for "ccle".
+	* Follow directions for "Setup CCLE version of Moodle", but set the following for your config_private.php file:
+	```php
+$CFG->wwwroot   = 'http://localhost:8888/ccle';
+$CFG->dataroot  = '/Applications/MAMP/data/ccle';
+	```
+
+4. Now you have a local Moodle instance that you can access via `http://localhost:8888/ccle`, while still being able to access vanilla Moodle at `http://localhost:8888/moodle`.  
+
 
 ### Moodle confg
 
@@ -71,7 +72,7 @@ Assuming you have a site that's now working, add the following to your `config_p
 
 ```php
 $CFG->behat_prefix = 'bht_';
-$CFG->behat_dataroot = '/Users/alfonso/Sites/moodledata/behat';
+$CFG->behat_dataroot = '/Applications/MAMP/data/ccle/behat';
 $CFG->behat_switchcompletely = true;
 ```
 
@@ -82,7 +83,7 @@ Those config values set up your Moodle Behat environment.  Moodle will generate 
 PHP Composer is required to download the Behat dependencies.  To install PHP Composer go to your Moodle project folder:
 
 ```sh
-cd ~/Sites/moodle
+cd ~/Sites/ccle
 curl -sS http://getcomposer.org/installer
 ```
 
@@ -98,7 +99,7 @@ php admin/tool/behat/cli/init.php
 ...
 ...
 Acceptance tests environment enabled, to run the tests use:
- vendor/bin/behat --config /Users/alfonso/Sites/moodledata/behat/behat/behat.yml
+ vendor/bin/behat --config /Applications/MAMP/data/behat/behat/behat.yml
 ```
 
 Moodle has generated the Behat yaml file, and given you the command to execute.  You're all set!
