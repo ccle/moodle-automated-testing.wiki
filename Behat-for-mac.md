@@ -42,6 +42,7 @@ You can access vanilla Moodle via the default port `localhost:8888`, but we want
 Go to your `Sites` folder and we'll clone our Moodle code and set up the `moodledata` dir.  
 
 ```sh
+mkdir ~/Sites
 cd ~/Sites
 git clone git@github.com:ucla/moodle.git
 mkdir moodledata
