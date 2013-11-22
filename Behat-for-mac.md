@@ -26,7 +26,7 @@ $ which php
 /Applications/MAMP/bin/php/php5.5.3/bin/php
 $ which mysql
 /Applications/MAMP/Library/bin/mysql
-$ mysql -u root -p root
+$ mysql -u root --password=root
 Welcome to the MySQL monitor.  Commands end with ; or \g.
 Your MySQL connection id is 2
 Server version: 5.5.29 Source distribution
