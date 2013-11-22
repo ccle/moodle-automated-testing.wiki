@@ -3,7 +3,7 @@
 This guide will require you to download [Moodle4Mac](http://download.moodle.org/macosx/) which is a copy of Moodle that ships with a copy of MAMP.  Alternatively you can download MAMP on its own, but the version that ships with Moodle seems to be configured with the proper PHP modules out of the box.  We will set this up to run our Moodle codebase right next to the vanilla Moodle install.  Having a vanilla Moodle install also serves as a reference of what a passing test for Behat or PHPUnit should look like.
 
 ### Setting up MAMP
-Download [Moodle4Mac](http://download.moodle.org/macosx/) for the version of Moodle you are developing for and install like any other OSX app.
+Go to [Moodle4Mac](http://download.moodle.org/macosx/) and download the MAMP version of Moodle you are developing for and install like any other OSX app.
 
 ### Adding PHP and MySQL to path
 
