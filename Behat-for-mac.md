@@ -37,9 +37,9 @@ If you are having issues, here is some reference material: http://www.metaltoad.
 
 ### Setting up Moodle
 
-You can access vanilla Moodle via the default port `localhost:8888`, but we want to run our custom code, so we'll tweak MAMP's preferences to change Apache's document root.  Open your MAMP preferences and select the `Apache` tab.  Change your document root to something that's more easily accessible, perhaps in your home folder like so `/Users/alfonso/Sites`.  This assumes I have a directory named `Sites` in my home folder.
+You can access vanilla Moodle via the default port `localhost:8888`, but we want to run our custom code, so we'll tweak MAMP's preferences to change Apache's document root.  Open your MAMP preferences and select the `Apache` tab.  Change your document root to something that's more easily accessible, perhaps in your home folder like `/Users/alfonso/Sites`.
 
-Go to your `Sites` folder and we'll clone our Moodle code and set up the `moodledata` dir.  
+We'll  create a `Sites` folder, clone our Moodle code and set up the `moodledata` dir.  
 
 ```sh
 mkdir ~/Sites
