@@ -35,6 +35,12 @@ Server version: 5.5.29 Source distribution
 
 If you are having issues, here is some reference material: http://www.metaltoad.com/blog/getting-command-line-access-php-and-mysql-running-mamp-osx
 
+Another cause of problems is if the temp directory that stores PHP sessions does not exist or has the incorrect permissions. Try this fix:
+
+```sh
+mkdir -m 777 /Applications/MAMP/tmp/php
+```
+
 ### Setting up Moodle
 
 Right now, you can access vanilla Moodle via the default location `http://localhost:8888/moodle`, but we want to run our custom code, so we'll add a link to our own code. 
@@ -45,6 +51,8 @@ Right now, you can access vanilla Moodle via the default location `http://localh
 mkdir ~/Sites
 cd ~/Sites
 git clone git@github.com:ucla/moodle.git ccle
+cd ccle
+git submodule init && git submodule update
 mkdir -m 777 /Applications/MAMP/data/ccle
 mkdir -m 777 /Applications/MAMP/data/behat
 ```
@@ -67,6 +75,7 @@ cp -p config_private-dist.php config_private.php
 
 ```php
 $CFG->dbname    = 'ccle';
+$CFG->dbuser    = 'ccle';
 $CFG->wwwroot   = 'http://localhost:8888/ccle';
 $CFG->dataroot  = '/Applications/MAMP/data/ccle';
 ```
