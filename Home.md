@@ -13,5 +13,9 @@ Run the Moodle Behat scripts on your local development environment.
 * [[Behat for Ubuntu]]
 * [[Behat for Windows]]
 
+### Behat with Moodle
+
+* [[Moodle BDD]]
+
 ## Selenium
 
