@@ -76,7 +76,7 @@ You use the `init.php` script the first time you're going to set up the Behat en
 php admin/tool/behat/cli/util.php --enable
 ```
 
-This will 'enable' the Behat environment in Moodle.  It will put Moodle in a test mode.  Note that this is a full switch in the Moodle database.  Your previous user accounts and pre-built courses will be gone. 
+This will 'enable' the Behat environment in Moodle.  It will put Moodle in a test mode.  Note that this is a full switch in the Moodle database.  Your previous user accounts and pre-built courses will be gone.  Also note that this is what generates the Behat YAML file.  This means that if you add new features or step definitions, you will need to run this script again so that Moodle is aware of it.
 
 ```sh
 php admin/tool/behat/cli/util.php --disable
@@ -102,5 +102,10 @@ Behat provides some advanced functionality if you need to run tag specific tests
 
 #### Workflow
 
-When you create a test, place it under the plug-in or module you are working on.  When something doesn't isn't quite part of a custom plug-in, it will most likely fall under our course `format_ucla` or `local_ucla` plugin.  
+When you create a test, place it under the plug-in or module you are working on.  When you create a test that has no specific plugin associated, it will most likely fall under our course `format_ucla` or `local_ucla` plugin.  
 
+#### Custom steps
+
+When possible, define custom steps so that we start building a CCLE specific library of steps.  An example is soemething like `Given I go to the modify sections tool`.  This step is really a combination of several basic steps like `Given 'user 1' is logged in`, `And I go to course`, `And I turn editing on`, and so forth.  To do something like this, you will need to add a custom Behat definition file.  This is a `php` file that will contain your custom definition.  This is described in detail in [writing step definitions](http://docs.behat.org/quick_intro.html#writing-your-step-definitions).
+
+After adding a step definition, you will need to run the Moodle `util.php --enable` script so that Behat can generate a new `yml` file.
