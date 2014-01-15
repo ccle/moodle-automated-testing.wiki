@@ -86,10 +86,10 @@ This will disable the Behat test environment.
 
 ### CCLE Behat Tests
 
-When we create CCLE specific tests, we need to mark them so we can run the in isolation from Moodle's built-in tests.  We will use the `@ccle` tag.  As a way to test for regressions, we will also add a JIRA based tag like so: `@ccle-1234`.  The benefit in this is we can now run the suite of CCLE tests with by adding the `--tags @ccle` parameter.
+When we create CCLE specific tests, we need to mark them so we can run the in isolation from Moodle's built-in tests.  We will use the `@ucla` tag.  As a way to test for regressions, we will also add a JIRA based tag like so: `@ccle-1234`.  The benefit in this is we can now run the suite of CCLE tests with by adding the `--tags @ucla` parameter.
 
 ```sh
-vendor/bin/behat --config /path/to/behat/behat.yml --tags @ccle
+vendor/bin/behat --config /path/to/behat/behat.yml --tags @ucla
 ```
 
 Moreover, when some feature is known to affect another feature, you should run tests on the set of tags affected.  
