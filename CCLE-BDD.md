@@ -109,3 +109,15 @@ When you create a test, place it under the plug-in or module you are working on.
 When possible, define custom steps so that we start building a CCLE specific library of steps.  An example is soemething like `Given I go to the modify sections tool`.  This step is really a combination of several basic steps like `Given 'user 1' is logged in`, `And I go to course`, `And I turn editing on`, and so forth.  To do something like this, you will need to add a custom Behat definition file.  This is a `php` file that will contain your custom definition.  This is described in detail in [writing step definitions](http://docs.behat.org/quick_intro.html#writing-your-step-definitions).
 
 After adding a step definition, you will need to run the Moodle `util.php --enable` script so that Behat can generate a new `yml` file.
+
+### Git branches
+
+Create Behat specific branches for new feature tests.  Use the following convention
+
+```sh
+behat\CCLE-1234-feature-description
+```
+
+### Netbeans
+
+Get the Cucumber syntax highlighting plugin.  
