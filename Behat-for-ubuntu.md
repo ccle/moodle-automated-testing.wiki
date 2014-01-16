@@ -16,7 +16,7 @@ This will install most of the dependencies.  Moodle might require some extra PHP
 
 ### Permissions
 
-Apache will set its document root folder in `/var/www`, so we'll set up an soft link so that you can keep the Moodle project in your home folder.  Let's start by making a folder where you'll clone the Moodle project.
+Apache will set its document root folder in `/var/www`, so we'll set up a soft link so that you can keep the Moodle project in your home folder.  Let's start by making a folder where you'll clone the Moodle project.
 
 ```sh
 cd ~
@@ -34,7 +34,7 @@ This creates a `sites` directory and clones the Moodle project and also creates 
 
 ### Apache.conf
 
-Now that you have a site in your home folder, you'll need to let Apache access it.  You do this by creating creating a soft link in the /var/www folder to the sites folder created above:
+Now that you have a site in your home folder, you'll need to let Apache access it.  You do this by creating creating a soft link in the /var/www folder to the `sites` folder created above:
 
 ```sh
 cd /var/www
