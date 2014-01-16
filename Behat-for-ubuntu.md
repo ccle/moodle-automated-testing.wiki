@@ -32,8 +32,6 @@ sudo chown www-data:www-data moodledata
 
 This creates a `sites` directory and clones the Moodle project and also creates the moodledata directory and makes the `www-data` user the owner.  This will let Apache write to that folder later.
 
-### Apache.conf
-
 Now that you have a site in your home folder, you'll need to let Apache access it.  You do this by creating creating a soft link in the /var/www folder to the `sites` folder created above:
 
 ```sh
