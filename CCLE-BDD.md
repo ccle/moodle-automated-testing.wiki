@@ -86,16 +86,10 @@ This will disable the Behat test environment.
 
 ### CCLE Behat Tests
 
-When we create CCLE specific tests, we need to mark them so we can run the in isolation from Moodle's built-in tests.  We will use the `@ucla` tag.  As a way to test for regressions, we will also add a JIRA based tag like so: `@ccle-1234`.  The benefit in this is we can now run the suite of CCLE tests with by adding the `--tags @ucla` parameter.
+When we create CCLE specific tests, we need to mark them so we can run the in isolation from Moodle's built-in tests.  We will use the `@ucla` tag.  The benefit in this is we can now run the suite of CCLE tests with by adding the `--tags @ucla` parameter.
 
 ```sh
 vendor/bin/behat --config /path/to/behat/behat.yml --tags @ucla
-```
-
-Moreover, when some feature is known to affect another feature, you should run tests on the set of tags affected.  
-
-```sh
-vendor/bin/behat --config /path/to/behat/behat.yml --tags @ccle-1234,@ccle-4321
 ```
 
 Behat provides some advanced functionality if you need to run tag specific tests using Hooks.  This is described in [tagged hooks](http://docs.behat.org/guides/3.hooks.html#tagged-hooks).
@@ -108,11 +102,11 @@ When you create a test, place it under the plug-in or module you are working on.
 
 When possible, define custom steps so that we start building a CCLE specific library of steps.  An example is soemething like `Given I go to the modify sections tool`.  This step is really a combination of several basic steps like `Given 'user 1' is logged in`, `And I go to course`, `And I turn editing on`, and so forth.  To do something like this, you will need to add a custom Behat definition file.  This is a `php` file that will contain your custom definition.  This is described in detail in [writing step definitions](http://docs.behat.org/quick_intro.html#writing-your-step-definitions).
 
-After adding a step definition, you will need to run the Moodle `util.php --enable` script so that Behat can generate a new `yml` file.
+After adding a new step definition, you will need to run the Moodle `util.php --enable` script so that Behat can generate a new `yml` file.
 
 ### Git branches
 
-Create Behat specific branches for new feature tests.  Use the following convention
+Create Behat test specific branches using following convention
 
 ```sh
 behat\CCLE-1234-feature-description
@@ -120,4 +114,4 @@ behat\CCLE-1234-feature-description
 
 ### Netbeans
 
-Get the Cucumber syntax highlighting plugin.  
+Get the Cucumber syntax highlighting plugin.
