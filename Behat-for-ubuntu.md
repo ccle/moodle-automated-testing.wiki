@@ -16,7 +16,7 @@ This will install most of the dependencies.  Moodle might require some extra PHP
 
 ### Permissions
 
-Apache will set its document root folder in `/var/www`.  You will not normally be able to write to this directory, so we'll set up an Apache alias so that you can keep the Moodle project in your home folder.  Let's start by making a folder where you'll clone the Moodle project.
+Apache will set its document root folder in `/var/www`, so we'll set up an soft link so that you can keep the Moodle project in your home folder.  Let's start by making a folder where you'll clone the Moodle project.
 
 ```sh
 cd ~
@@ -34,13 +34,14 @@ This creates a `sites` directory and clones the Moodle project and also creates 
 
 ### Apache.conf
 
-Now that you have a site in your home folder, you'll need to let Apache access it.  You do this by creating an alias in the `apache2.conf` file.  This will be located in `/etc/apache2/apache2.conf`.  Make the following addition at the end of that file:
+Now that you have a site in your home folder, you'll need to let Apache access it.  You do this by creating creating a soft link in the /var/www folder to the sites folder created above:
 
-```bash
-Alias /moodle /home/alfonso/sites/moodle
+```sh
+cd /var/www
+sudo ln -s /home/alfonso/sites
 ```
 
-Note that there are NO slashes at the end of those paths.  Also note that your home folder will likely have a different name.  After you save the file, restart Apache with `sudo service apache2 restart`. You may see the error `AH00558: apache2: Could not reliably determine the server's fully qualified domain name...`, but this is just a warning. As long as you receive an [OK] message, you will now be able to access this site on `localhost/moodle`.
+Restart Apache with `sudo service apache2 restart`. You may see the error `AH00558: apache2: Could not reliably determine the server's fully qualified domain name...`, but this is just a warning. As long as you receive an [OK] message, you will now be able to access this site on `localhost/sites/moodle`.
 
 ### Setting up Moodle
 
