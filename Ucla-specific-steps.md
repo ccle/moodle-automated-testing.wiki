@@ -14,6 +14,21 @@ This step will generate a random SRS site with an enrolled student and instructo
 Given A ucla srs site exists
 ```
 
+Users created:
+```
+| username | firstname | lastname | email |
+| editinginstructor | Editing | Instructor | instructor@asd.com |
+| student | Stu | Dent | student1@asd.com |
+```
+
+Roles:
+```
+| user | role |
+| admin | admin |
+| editinginstructor | editingteacher |
+| student | student |
+```
+
 ### Special case UCLA login
 
 This step mirrors Moodle's `And I log in as "user"`, but instead uses the UCLA special case login page.
