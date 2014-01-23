@@ -37,6 +37,16 @@ This step mirrors Moodle's `And I log in as "user"`, but instead uses the UCLA s
 Given I log in as ucla "user"
 ```
 
+#### Default site user logins
+
+To log in as the default users
+
+```gherkin
+Given I log in as administrator
+Given I log in as instructor
+Given I log in as student
+```
+
 ### Navigating to a UCLA srs site
 
 This step will take you to the generated UCLA SRS site
