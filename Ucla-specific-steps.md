@@ -13,6 +13,15 @@ This step will generate a random SRS site with an enrolled student and instructo
 ```gherkin
 Given A ucla srs site exists
 ```
+
+### Special case UCLA login
+
+This step mirrors Moodle's `And I log in as "user"`, but instead uses the UCLA special case login page.
+
+```gherkin
+Given I log in as ucla "user"
+```
+
 ### Navigating to a UCLA srs site
 
 This step will take you to the generated UCLA SRS site
