@@ -31,7 +31,7 @@ Given I put a breakpoint
 
 You will see:
 
-```txt
+```
     And I follow "Modify sections"                                   # behat_general::click_link()
  [Breakpoint] Press [RETURN] to continue...
     And I put a breakpoint                                           # behat_ucla::i_put_a_breakpoint()
