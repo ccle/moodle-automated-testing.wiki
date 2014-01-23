@@ -30,7 +30,7 @@ This step will take you to the generated UCLA SRS site
 Given I go to a ucla srs site
 ```
 
-### Adding a breakpoint
+### Adding debug a breakpoint
 
 This step will pause your test and wait for console input before continuing. 
 
