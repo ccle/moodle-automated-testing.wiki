@@ -62,7 +62,7 @@ Congratulations!  You've just created a new Moodle instance.
 Go to your `server/www` folder.  Open up Git Bash in that context and type in the following:
 
 ```sh
-ln -s local/ucla/config/shared_dev_moodle-config.php config.php
+ln -s local/ucla/config/shared_behat_moodle-config.php config.php
 touch cofing_private.php
 cd ..
 mkdir moodledata
