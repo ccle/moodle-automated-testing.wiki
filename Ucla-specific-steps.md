@@ -1,6 +1,6 @@
 ### Loading a UCLA environment in your feature test
 
-This step will add some extra `$CFG` configs needed for UCLA specific features.
+This step will add some extra `$CFG` configs needed for UCLA specific features.  Primarily it will switch you to the UCLA theme, enable public/private and set a current term.
 
 ```gherkin
 Given I am in a ucla environment
