@@ -109,7 +109,7 @@ After adding a new step definition, you will need to run the Moodle `util.php --
 Create Behat test specific branches using following convention
 
 ```sh
-behat\CCLE-1234-feature-description
+test/CCLE-1234-feature-description
 ```
 
 ### Netbeans
