@@ -6,53 +6,57 @@ This step will add some extra `$CFG` configs needed for UCLA specific features. 
 Given I am in a ucla environment
 ```
 
-### Creating a UCLA SRS site
+### Creating a UCLA site
 
 This step will generate a random SRS site with an enrolled student and instructor.
 
 ```gherkin
-Given A ucla srs site exists
+And the following ucla "sites" exists:
+  | fullname | shortname | type |
+  | course 1 | C1        | srs  |
+
 ```
 
-Users created:
-```
-| username | firstname | lastname | email |
-| editinginstructor | Editing | Instructor | instructor@asd.com |
-| student | Stu | Dent | student1@asd.com |
+After the creation, you'll be able to reference the site through its `shortname`.  
+
+### Creating users
+
+Creating users is done through Moodle's own steps.  There is no specific UCLA step.
+
+```gherkin
+And the following "users" exists:
+  | username | firstname | lastname | email            |
+  | teacher1 | Teacher   | 1        | teacher1@asd.com |
+  | student1 | Student   | 1        | student1@asd.com |
 ```
 
-Roles:
+### Enrolling users in a UCLA site
+
+This is a meta step that will enroll your users to a UCLA site.  It's almost a clone of Moodle's step:
+
+```gherkin
+And the following ucla "enrollments" exists:
+  | user     | course | role           |
+  | teacher1 | C1     | editingteacher |
+  | student1 | C1     | student        |
 ```
-| user | role |
-| admin | admin |
-| editinginstructor | editingteacher |
-| student | student |
-```
+
+The `course` key is a reference to the site `shortname` you used to create your UCLA site.  This step will eventually include relevant ucla roles.
 
 ### Special case UCLA login
 
 This step mirrors Moodle's `And I log in as "user"`, but instead uses the UCLA special case login page.
 
 ```gherkin
-Given I log in as ucla "user"
+Given I log in as ucla "teacher1"
 ```
 
-#### Default site user logins
+### Navigating to a UCLA site
 
-To log in as the default users
-
-```gherkin
-Given I log in as administrator
-Given I log in as instructor
-Given I log in as student
-```
-
-### Navigating to a UCLA srs site
-
-This step will take you to the generated UCLA SRS site
+This step allows you to browse directly to a site by its given `shortname`
 
 ```gherkin
-Given I go to a ucla srs site
+And I browse to site "shortname"
 ```
 
 ### Adding debug a breakpoint
