@@ -8,14 +8,24 @@ Given I am in a ucla environment
 
 ### Creating a UCLA site
 
-This step will generate a random SRS site with an enrolled student and instructor.
+This step will generate a UCLA site.  You must specify a type.  All sites generated are created with the UCLA format with 10 weeks.
 
 ```gherkin
 And the following ucla "sites" exists:
   | fullname | shortname | type |
   | course 1 | C1        | srs  |
-
 ```
+
+Available types:
+* `srs` generates a random SRS site
+* collab types
+ * `instruction`
+ * `instruction_noniei`
+ * `non_instruction`
+ * `research`
+ * `private`
+ * `test`
+
 
 After the creation, you'll be able to reference the site through its `shortname`.  
 
