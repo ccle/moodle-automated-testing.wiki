@@ -4,12 +4,23 @@
 
 What is Behat?  Behat is [BDD](http://en.wikipedia.org/wiki/Behavior-driven_development).  Test the behavior of a user using human readable tests.  
 
+## The basic layout
+
+Behat tests live inside the `tests` directory inside moodle plugins.  This is where you will also find unit tests and other relevant testing assets.  Moodle looks for Behat tests in the `test\behat` folder.  So you will usually have:
+
+```
+blocks\ucla_course_download\tests\behat
+local\ucla\tests\behat
+```
+
+And so forth.
+
 ### Feature files
 
-Behat uses feature files.  You can find these all over moodle.  Find them with grep:
+Behat tests are written in files with the `feature` extension.  This is where you write the steps that your test will execute..  You can find these all over moodle with grep:
 
 ```sh
-git grep Feature:
+$ git grep Feature:
 admin/tests/behat/display_short_names.feature:Feature: Display extended course names
 admin/tests/behat/filter_users.feature:Feature: An administrator can filter user account
 admin/tests/behat/upload_users.feature:Feature: Upload users
@@ -63,26 +74,9 @@ Feature: title of this test
 * [Scenarios](http://docs.behat.org/guides/1.gherkin.html#scenarios) - The core structure for your tests; made up of steps
 * [Backgrounds](http://docs.behat.org/guides/1.gherkin.html#backgrounds) - Executes something before a scenario runs. 
 
-### Moodle Integration
+### PHP files
 
-Moodle has a very integrated Behat experience.  Once you have your environment set up, you can initiate the Behat environment in Moodle with some commands.
-
-```sh
-php admin/tool/behat/cli/init.php
-```
-You use the `init.php` script the first time you're going to set up the Behat environment, or after you've upgraded your Moodle environment.  It's important to keep this in mind since it's very likely you'll be upgrading versions in your code as well as taking in patches that change Moodle plug-in versions.  Moodle usually detects this and asks you to run the `init.php` script.
-
-```sh
-php admin/tool/behat/cli/util.php --enable
-```
-
-This will 'enable' the Behat environment in Moodle.  It will put Moodle in a test mode.  Note that this is a full switch in the Moodle database.  Your previous user accounts and pre-built courses will be gone.  Also note that this is what generates the Behat YAML file.  This means that if you add new features or step definitions, you will need to run this script again so that Moodle is aware of it.
-
-```sh
-php admin/tool/behat/cli/util.php --disable
-```
-
-This will disable the Behat test environment.
+Sometimes you will need to write your unique steps for your plugin, this is where you place those files.  The structure of the PHP code is a class that usually extends `behat_base`.  This not classical inheritance, you cannot override the base class methods.  Instead Behat provides you with contexts.  In this way, you can create subcontexts of other Behat classes and use those classes' methods.
 
 ### CCLE Behat Tests
 
