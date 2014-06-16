@@ -19,7 +19,9 @@ Sometimes you will need to write your unique steps for your plugin, this is wher
 
 ## How Moodle sees Behat
 
-As mentioned, Moodle looks for Behat tests in the defined folder structure.  When you are in a testing environment context you will need to run a few scripts to tell Moodle when it needs to revisit that folder structure to find new test files.
+Moodle uses a custom Behat plugin that does a lot of the hard work.  It's part of a plugin that is loaded with Composer.  This plugin takes care of loading all the required testing steps and Behat helper libraries.  All you really need to provide is the `behat.yml` file that contains configuration data and tells Behat where to find tests and custom steps.
+
+As mentioned prior, Moodle looks for Behat tests in the defined folder structure.  When you are in a testing environment context you will need to run a few scripts to tell Moodle when it needs to revisit that folder structure to find new test files.  These scripts basically rebuild your `behat.yml` file.
 
 ### Behat init
 
@@ -37,4 +39,24 @@ A common problem that occurs here is that you will forget to update your git sub
 
 ### Behat util
 
-This is another script found in `admin\tool\behat\cli\util.php` that is used as a switch with two flags: `--enable` and `--disable`.  Since we usually reserve a separate Moodle instance specifically for testing, we don't necessarily need to disable our environment.  When you toggle the switch, however, it will result in the rebuild of the `behat.yml` file.
+This is another script found in `admin\tool\behat\cli\util.php` that is used as a switch with two flags: `--enable` and `--disable`.  Since we usually reserve a separate Moodle instance specifically for testing, we don't necessarily need to disable our environment.  When you toggle the switch, however, it will result in the rebuild of the `behat.yml` file.  When you run the `--enable` flag, you implicitly run the `init.php` script.
+
+After you run the `init` or `enable` scripts, Behat will print out the command you need to run to run all Behat tests.  It usually looks like so:
+
+```
+vendor/bin/behat --config /Users/alfonso/Sites/moodledata/behat/behat/behat.yml
+```
+
+You basically paste that into your console and run it.  It will run all Behat tests in Moodle.  This may not be what you want, you usually want to run the test you just created.  To do so, add the `--tags` flag.  We use tags to identify tests.
+
+```
+vendor/bin/behat --config /Users/alfonso/Sites/moodledata/behat/behat/behat.yml --tags @block_ucla_course_download
+```
+
+If you want to get more descriptive feedback from the console about what step is running, you can set the `--format` flag.
+
+```
+vendor/bin/behat --config /Users/alfonso/Sites/moodledata/behat/behat/behat.yml --tags @my_feature_test --format pretty 
+```
+
+This will print the running steps and associated PHP functions in the console.
