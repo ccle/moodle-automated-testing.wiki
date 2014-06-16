@@ -1,22 +1,3 @@
-## The basic layout
-
-Behat tests live inside the `tests` directory inside moodle plugins.  This is where you will also find unit tests and other relevant testing assets.  Moodle looks for Behat tests in the `test\behat` folder.  So you will usually have:
-
-```
-blocks\ucla_course_download\tests\behat
-local\ucla\tests\behat
-```
-
-And so forth.
-
-### Feature files
-
-Behat tests are written in files with the `feature` extension.  This is where you write the steps that your test will execute.
-
-### PHP files
-
-Sometimes you will need to write your unique steps for your plugin, this is where you place those files.  The structure of the PHP code is a class that usually extends `behat_base`.  This not classical inheritance, you cannot override the base class methods.  Instead Behat provides you with contexts.  In this way, you can create subcontexts of other Behat classes and use those classes' methods.
-
 ## How Moodle sees Behat
 
 Moodle uses a custom Behat plugin that does a lot of the hard work.  It's part of a plugin that is loaded with Composer.  This plugin takes care of loading all the required testing steps and Behat helper libraries.  All you really need to provide is the `behat.yml` file that contains configuration data and tells Behat where to find tests and custom steps.
