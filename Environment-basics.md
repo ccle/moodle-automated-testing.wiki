@@ -22,7 +22,16 @@ default:
       features:
         - /Users/alfonso/Sites/moodle/blocks/activity_modules/tests/behat
         - /Users/alfonso/Sites/moodle/blocks/comments/tests/behat
-...
+      steps_definitions:
+        behat_block_comments: /Users/alfonso/Sites/moodle/blocks/comments/tests/behat/behat_block_comments.php
+        behat_course_download: /Users/alfonso/Sites/moodle/blocks/ucla_course_download/tests/behat/behat_course_download.php
+        behat_ucla_course_menu: /Users/alfonso/Sites/moodle/blocks/ucla_course_menu/tests/behat/behat_ucla_course_menu.php
+  formatter:
+    name: pretty
+    parameters:
+      decorated: true
+      verbose: true
+
 ```
 
 ### Behat init
@@ -62,3 +71,30 @@ vendor/bin/behat --config /Users/alfonso/Sites/moodledata/behat/behat/behat.yml 
 ```
 
 This will print more info to you console; the currently running steps and associated PHP functions in the console, as well as the exact place where your test fails.
+
+### Feature files
+
+Behat uses the `.feature` extension to identify tests.  These files can be found inside the `tests` directory inside moodle plugins.  This is where you will also find unit tests and other relevant testing assets.  Moodle looks for Behat tests specifically in the `test\behat` folder.  So you will usually have:
+
+```
+blocks\ucla_course_download\tests\behat
+local\ucla\tests\behat
+```
+
+And so forth.  You can find these all over moodle with grep:
+
+```sh
+$ git grep Feature:
+admin/tests/behat/display_short_names.feature:Feature: Display extended course names
+admin/tests/behat/filter_users.feature:Feature: An administrator can filter user account
+admin/tests/behat/upload_users.feature:Feature: Upload users
+...
+```
+
+### Behat PHP files
+
+Sometimes you will need to write unique steps for the plugin you are testing.  These steps are written in PHP files with the usual PHP OOP constructs.  These files are also included in the `test\behat` folder withe a filename prefix of `behat_*.php`.
+
+### The Yaml file
+
+You should never have to manually edit the Yaml file.  The Moodle Behat scripts generate this file for you by scanning the folder structure, searching for `*.feature` and `behat_*.php` files and generating the correct paths for your tests.  If you find yourself editing this file, it means your testing environment is incorrectly set up.
