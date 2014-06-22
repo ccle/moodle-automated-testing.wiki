@@ -1,8 +1,29 @@
 ## How Moodle sees Behat
 
-Moodle uses a custom Behat plugin that does a lot of the hard work.  It's part of a plugin that is loaded with Composer.  This plugin takes care of loading all the required testing steps and Behat helper libraries.  All you really need to provide is the `behat.yml` file that contains configuration data and tells Behat where to find tests and custom steps.
+Moodle uses a custom [Behat extension](https://github.com/alroman/moodle-automated-testing/wiki/Moodle-Behat-plugin) that does a lot of the hard work.  It's part of a plugin from [Composer](https://getcomposer.org/), a PHP dependency manager.  This plugin takes care of loading all the required testing steps and Behat helper libraries included in the Moodle Behat extension.  Generally, all you really need to provide is the `behat.yml` file that contains configuration data and tells Behat where to find your tests and custom steps, but Moodle can do this for you (mostly) automatically with some scripts.
 
-As mentioned prior, Moodle looks for Behat tests in the defined folder structure.  When you are in a testing environment context you will need to run a few scripts to tell Moodle when it needs to revisit that folder structure to find new test files.  These scripts basically rebuild your `behat.yml` file.
+Moodle looks for Behat tests in a pre-defined folder structure.  When you are in a testing environment context you will need to run some scripts to tell Moodle when it needs to revisit that folder structure to find new test files.  These scripts basically build the `behat.yml` file.
+
+```yml
+default:
+  paths:
+    features: /Users/alfonso/Sites/moodle/lib/behat/features
+    bootstrap: /Users/alfonso/Sites/moodle/lib/behat/features/bootstrap
+  context:
+    class: behat_init_context
+  extensions:
+    Behat\MinkExtension\Extension:
+      base_url: 'http://localhost:8888/moodle'
+      goutte: null
+      selenium2: null
+    Moodle\BehatExtension\Extension:
+      formatters:
+        moodle_progress: Moodle\BehatExtension\Formatter\MoodleProgressFormatter
+      features:
+        - /Users/alfonso/Sites/moodle/blocks/activity_modules/tests/behat
+        - /Users/alfonso/Sites/moodle/blocks/comments/tests/behat
+...
+```
 
 ### Behat init
 
@@ -40,4 +61,4 @@ If you want to get more descriptive feedback from the console about what step is
 vendor/bin/behat --config /Users/alfonso/Sites/moodledata/behat/behat/behat.yml --tags @my_feature_test --format pretty 
 ```
 
-This will print the running steps and associated PHP functions in the console.
+This will print more info to you console; the currently running steps and associated PHP functions in the console, as well as the exact place where your test fails.
