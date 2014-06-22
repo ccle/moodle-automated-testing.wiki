@@ -17,6 +17,7 @@ Run the Moodle Behat scripts on your local development environment.
 
 * [[Environment basics]]
 * [[Moodle Behat plugin]]
+* [[Writing your first test]]
 * [[CCLE BDD]]
 * [[UCLA specific steps]]
 
