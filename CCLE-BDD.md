@@ -1,4 +1,4 @@
-#Behat automated testing in Moodle
+#Behat automated testing at CCLE
 
 ## Overview
 
