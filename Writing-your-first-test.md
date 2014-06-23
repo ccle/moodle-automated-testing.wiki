@@ -155,4 +155,11 @@ Reinstall Behat: The test environment was initialised for a different version, u
  php admin/tool/behat/cli/init.php
 ```
 
+### Running Behat
+
 Once that's settled, Moodle will print out the command to execute the test.  Copy and paste that into your console and watch the test be executed.
+
+```sh
+Acceptance tests environment enabled, to run the tests use:
+ vendor/bin/behat --config /Users/alfonso/Sites/moodledata/behat/behat/behat.yml
+```
