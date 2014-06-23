@@ -82,8 +82,35 @@ Given I log in as "student1"
 And I follow "Course 1"
 And I press "Control Panel"
 When I follow "Edit user profile"
-Then I should see 
+Then I should see "First name"
 ```
+
+### Creating a Scenario
+
+Behat requires you to describe your testing steps in a `Scenario`.  A single test can contain several scenarios, this way you can partition a test into smaller chunks.  For this starting test, we're only doing a single scenario, so we'll describe it as:
+
+```gherkin
+Scenario: Editing user profile as student
+    Given the following "users" exists:
+      | username | firstname | lastname | email |
+      | student1 | Student | 1 | student@asd.com |
+    And the following "courses" exists:
+      | fullname | shortname | format |
+      | Course 1 | C1 | ucla |
+    And the following "course enrolments" exists:
+      | user | course | role |
+      | student1 | C1 | student |
+    # Environment is set up, begin testing steps
+    Given I log in as "student1"
+    And I follow "Course 1"
+    And I press "Control Panel"
+    When I follow "Edit user profile"
+    Then I should see "First name"
+```
+
+The scenario encapsulates a single test.  If you were to add a separate scenario, you would need to generate the suitable environment state.  For example, another test might require you to have an instructor and two more students.  You would need to generate that data in the new scenario.
+
+## Running your test
 
 ```sh
 php admin/tool/behat/cli/util.php --enable
