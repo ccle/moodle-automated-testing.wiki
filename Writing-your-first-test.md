@@ -47,10 +47,18 @@ Remember that each test gets clean slate, so you need to set up the environment 
 * student
 * student enrolled in that course
 
-Moodle gives us steps to do all this out of the box
+Moodle gives us steps to do all this out of the box.  With the following you can generate the user, the course, and the enrollment.
 
 ```gherkin
-steps
+    Given the following "users" exists:
+      | username | firstname | lastname | email |
+      | student1 | Student | 1 | student@asd.com |
+    And the following "courses" exists:
+      | fullname | shortname | format |
+      | Course 1 | C1 | ucla |
+    And the following "course enrolments" exists:
+      | user | course | role |
+      | student1 | C1 | student |
 ```
 
 
