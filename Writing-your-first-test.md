@@ -112,16 +112,47 @@ The scenario encapsulates a single test.  If you were to add a separate scenario
 
 ## Running your test
 
+So the hard part is done, now we need to run the actual test!  This is primarily done through the console with a combination of enabling the Behat environment in Moodle and running your Selenium server.
+
+### Selenium standalone server
+
+We treat this as a black box.  You just need to have the Java JAR file, and run it whenever you need to run Behat.  The usual command is 
+
+```sh
+java -jar selenium-server-standalone-2.41.0.jar
+```
+
+Your version of the server may vary.
+
+### Moodle init
+
+Since you added this test, you need to tell Moodle to rebuild the `behat.yml` file so that Behat can see it.  You do this by running the init script.
+
+If your feature happens to trigger an version upgrade or if it introduces submodules, you would be wise to trigger those actions in Moodle first.
+
+To update the git submodules
+
+```sh
+git submodule init && git submodule update
+```
+
+To trigger a Moodle upgrade
+
+```sh
+php admin/cli/upgrade.php
+```
+
+Once that's settled, you run the init step.
+
 ```sh
 php admin/tool/behat/cli/util.php --enable
 ```
 
-First, you checkout your branch.  Since we're working on the assumption that you're adding a new plugin, you'll need to run the upgrade process via the console.  But before you get to that, you'll need to update your git submodules.  
+If you had to run an upgrade, it's likely Moodle will give you a message to explicitly run the `init` script.
 
-So in order:
+```sh
+Reinstall Behat: The test environment was initialised for a different version, use:
+ php admin/tool/behat/cli/init.php
+```
 
-1. Checkout your branch
-2. Update the git submodules
-3. Run the moodle upgrade via console
-4. Re-init the Moodle Behat environment
-
+Once that's settled, Moodle will print out the command to execute the test.  Copy and paste that into your console and watch the test be executed.
