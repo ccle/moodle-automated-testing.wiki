@@ -13,13 +13,10 @@ Run the Moodle Behat scripts on your local development environment.
 * [[Behat for Ubuntu]]
 * [[Behat for Windows]]
 
-### CCLE with Behat
+### Behat + Moodle
 
 * [[Environment basics]]
 * [[Moodle Behat plugin]]
 * [[Writing your first test]]
 * [[CCLE BDD]]
 * [[UCLA specific steps]]
-
-## Selenium
-
