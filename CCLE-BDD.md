@@ -1,20 +1,5 @@
 #Behat automated testing at CCLE
 
-## Overview
-
-What is Behat?  Behat is [BDD](http://en.wikipedia.org/wiki/Behavior-driven_development).  Test the behavior of a user using human readable tests.  
-
-## The basic layout
-
-Behat tests live inside the `tests` directory inside moodle plugins.  This is where you will also find unit tests and other relevant testing assets.  Moodle looks for Behat tests in the `test\behat` folder.  So you will usually have:
-
-```
-blocks\ucla_course_download\tests\behat
-local\ucla\tests\behat
-```
-
-And so forth.
-
 ### Feature files
 
 Behat tests are written in files with the `feature` extension.  This is where you write the steps that your test will execute..  You can find these all over moodle with grep:
