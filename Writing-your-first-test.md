@@ -31,6 +31,8 @@ blocks/ucla_control_panel/tests/behat/user_profile.feature
 
 To start, tag your feature file with `@ucla` and `@block_ucla_control_panel`.  We use the `@ucla` for all our tests.  The other tag tells us what plugin you are testing.  Next you'll need to describe your feature.  We use the 'user story' format for this.
 
+### Starting the feature
+
 ```gherkin
 @ucla @block_ucla_control_panel
 Feature: Control Panel user profile
@@ -40,6 +42,8 @@ Feature: Control Panel user profile
 ```
 
 This bit of code does not get executed.  It's meant to be human readable.  To start the executble 
+
+### Generating data
 
 Remember that each test gets clean slate, so you need to set up the environment for your Feature.  In this case, we need a course and a student enrolled in that course.  This breaks down as:
 
@@ -61,6 +65,25 @@ Moodle gives us steps to do all this out of the box.  With the following you can
       | student1 | C1 | student |
 ```
 
+This the minimum amount of setup to get you started with the testing scenario.  
+
+### Acting like a user
+
+To execute the test, you need to pretend you're the user.  As a student, you want to log in, go to the course you're enrolled in, then visit the control panel and click on the 'Edit user profile' link.  As an itemized list this can look like:
+
+* Log in
+* Follow course link
+* Press control panel button
+* Follow the 'Edit user profile' link
+* Verify information
+
+```gherkin
+Given I log in as "student1"
+And I follow "Course 1"
+And I press "Control Panel"
+When I follow "Edit user profile"
+Then I should see 
+```
 
 ```sh
 php admin/tool/behat/cli/util.php --enable
