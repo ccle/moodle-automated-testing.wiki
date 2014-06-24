@@ -14,15 +14,18 @@ During the install process you will be asked to set up passwords for your `mysql
 
 This will install most of the dependencies.  Moodle might require some extra PHP modules which can usually be installed by running `sudo apt-get install php-module-name`.
 
+These instructions assume you have already configured your Vagrant VM and imported a database dump as per [the VM setup instructions](https://github.com/rlorenzo/puppet-lamp/blob/master/README.md). You do not need to have done steps 4 and 5 of the 'Setup CCLE version of Moodle' section.
+
+### Download & Run Selenium
+
+On the [Selenium downloads](http://docs.seleniumhq.org/download/) page, download Selenium Server. In a separate terminal, navigate to your Downloads folder and run `java -jar <selenium jar download>` to start Selenium. Selenium must be running when you want to run Behat tests.
+
 ### Permissions
 
-Apache will set its document root folder in `/var/www`, so we'll set up a soft link so that you can keep the Moodle project in your home folder.  Let's start by making a folder where you'll clone the Moodle project.
+Apache will set its document root folder in `/var/www`, so we'll set up a soft link so that you can keep the Moodle project in your home folder.
 
 ```sh
-cd ~
-mkdir sites
-cd sites
-git clone git@github.com:ucla/moodle.git
+cd ~/Projects/ccle
 sudo mkdir /opt
 cd /opt
 sudo mkdir moodledata
@@ -30,34 +33,32 @@ sudo chmod 777 moodledata
 sudo chown www-data:www-data moodledata
 ```
 
-This creates a `sites` directory and clones the Moodle project and also creates the moodledata directory and makes the `www-data` user the owner.  This will let Apache write to that folder later.
+This creates the moodledata directory and makes the `www-data` user the owner.  This will let Apache write to that folder later.
 
-Now that you have a site in your home folder, you'll need to let Apache access it.  You do this by creating creating a soft link in the `/var/www folder` to the `sites` folder created above:
+Now that you have a site in your home folder, you'll need to let Apache access it.  You do this by creating creating a soft link in the `/var/www folder` to your `ccle` folder:
 
 ```sh
 cd /var/www
-sudo ln -s /home/alfonso/sites
+sudo ln -s /home/alfonso/Projects/ccle/
 ```
+### Apache config
+
+Edit your Apache config file with `vim /etc/apache2/apache2.conf`. Find the part of the file that contains `<Directory /file/path>` tags and add the following:
+
+```
+<Directory /path/to/your/moodle/directory>
+        Options Indexes FollowSymLinks
+        AllowOverride None
+        Require all granted
+</Directory>
+```
+At the very end of the `apache2.conf` file, add the line `Alias /ccle /path/to/your/moodle/directory`. The path to your moodle directory will likely look something like `/home/yourname/Projects/ccle/moodle`.
 
 Restart Apache with `sudo service apache2 restart`. You may see the error `AH00558: apache2: Could not reliably determine the server's fully qualified domain name...`, but this is just a warning. As long as you receive an [OK] message, you will now be able to access this site on `localhost/sites/moodle`.
 
-### Setting up Moodle
-
-You will need to set up a database and config file.  I've found it easier to simply import a pre-loaded database dump than to have Moodle go through the install process.  Here is a fine specimen: https://test.ccle.ucla.edu/vagrant/new_moodle_instance.sql
-
-That Moodle sql dump requires that your Moodle `config_private.php` file contains this salt `$CFG->passwordsaltmain = 'a_very_long_salt_string';`.  Your config should look something like:
-
-```php
-$CFG->wwwroot   = 'http://localhost/moodle';
-$CFG->dataroot  = '/opt/moodledata';
-$CFG->admin     = 'admin';
-$CFG->directorypermissions = 0777;
-$CFG->passwordsaltmain = 'a_very_long_salt_string';
-```
-
-The SQL dump is updated for Moodle 2.5.2, so if you're running that codebase you will not have to run any site upgrades.
-
 ### Behat config
+
+In your `~/Projects/ccle/moodle` folder, run `ln -s local/ucla/config/shared_behat_moodle-config.php config.php` to link the two files.
 
 You will need to add the following configs to your `config_private.php`:
 
@@ -67,12 +68,29 @@ $CFG->behat_dataroot = '/opt/moodledata/behat';
 $CFG->behat_switchcompletely = true;
 ```
 
+### Setting up Moodle
+
+You will need to set up a database and config file.  I've found it easier to simply import a pre-loaded database dump than to have Moodle go through the install process.  Here is a fine specimen: https://test.ccle.ucla.edu/vagrant/new_moodle_instance.sql
+
+That Moodle sql dump requires that your Moodle `config_private.php` file contains this salt `$CFG->passwordsaltmain = 'a_very_long_salt_string';`.  The file should also contain `$CFG->wwwroot = 'http://localhost/ccle'`.  Your config should look something like:
+
+```php
+$CFG->wwwroot   = 'http://localhost:8080/moodle';
+$CFG->wwwroot   = 'http://localhost/ccle';
+$CFG->dataroot  = '/opt/moodledata';
+$CFG->admin     = 'admin';
+$CFG->directorypermissions = 0777;
+$CFG->passwordsaltmain = 'a_very_long_salt_string';
+```
+
+The SQL dump is updated for Moodle 2.5.2, so if you're running that codebase you will not have to run any site upgrades.
+
 ### Installing composer
 
 To install composer, do the following:
 
 ```sh
-cd ~/sites/moodle
+cd ~/Projects/ccle/moodle
 curl -sS http://getcomposer.org/installer | php
 ```
 
@@ -85,3 +103,5 @@ php admin/tool/behat/cli/init.php
 Acceptance tests environment enabled, to run the tests use:
  vendor/bin/behat --config /opt/moodledata/behat/behat/behat.yml
 ```
+
+If you run into problems, try restarting the Apache server `sudo service apache2 restart`. Also be sure that Selenium is running.
