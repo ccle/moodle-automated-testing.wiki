@@ -7,15 +7,15 @@ So reasons to consolidate are
 * Plugin specific tests
 * Extending
 
-## Consolidating tests
+### Consolidating tests
 
 A good example for this is adding a file resource to Moodle.  This requires you to 
 
-## Plugin specific
+### Plugin specific
 
 The Public/Private local plugin requires specific tests
 
-## Extending
+### Extending
 
 Building SRS courses using a mixture of our custom data generator and Moodle's Behat data generators.
 
