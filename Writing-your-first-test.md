@@ -54,7 +54,8 @@ Remember that each test gets clean slate, so you need to set up the environment 
 Moodle gives us steps to do all this out of the box.  With the following you can generate the user, the course, and the enrollment.
 
 ```gherkin
-    Given the following "users" exists:
+    Given I am in a ucla environment
+    And the following "users" exists:
       | username | firstname | lastname | email |
       | student1 | Student | 1 | student@asd.com |
     And the following "courses" exists:
@@ -78,7 +79,7 @@ To execute the test, you need to pretend you're the user.  As a student, you wan
 * Verify information
 
 ```gherkin
-Given I log in as "student1"
+Given I log in as ucla "student1"
 And I follow "Course 1"
 And I press "Control Panel"
 When I follow "Edit user profile"
@@ -91,7 +92,8 @@ Behat requires you to describe your testing steps in a `Scenario`.  A single tes
 
 ```gherkin
 Scenario: Editing user profile as student
-    Given the following "users" exists:
+    Given I am in a ucla environment
+    And the following "users" exists:
       | username | firstname | lastname | email |
       | student1 | Student | 1 | student@asd.com |
     And the following "courses" exists:
@@ -101,7 +103,7 @@ Scenario: Editing user profile as student
       | user | course | role |
       | student1 | C1 | student |
     # Environment is set up, begin testing steps
-    Given I log in as "student1"
+    Given I log in as ucla "student1"
     And I follow "Course 1"
     And I press "Control Panel"
     When I follow "Edit user profile"
