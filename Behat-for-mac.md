@@ -107,7 +107,7 @@ PHP Composer is required to download the Behat dependencies.  To install PHP Com
 
 ```sh
 cd ~/Sites/ccle
-curl -sS http://getcomposer.org/installer
+curl -sS http://getcomposer.org/installer | php
 ```
 
 That's it!
