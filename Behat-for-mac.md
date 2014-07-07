@@ -40,6 +40,9 @@ Another cause of problems is if the temp directory that stores PHP sessions does
 ```sh
 mkdir -m 777 /Applications/MAMP/tmp/php
 ```
+#### Mysql connection errors
+
+If you see this, the `mysql.sock` file might not be where OSX expects it.  Here's how to fix it: [Warning: mysql_connect(): [2002] No such file or directory](http://stackoverflow.com/questions/4219970/warning-mysql-connect-2002-no-such-file-or-directory-trying-to-connect-vi)
 
 ### Setting up Moodle
 
