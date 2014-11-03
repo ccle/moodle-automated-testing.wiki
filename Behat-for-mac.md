@@ -70,9 +70,11 @@ ln -s ~/Sites/ccle /Applications/MAMP/ccle
 
 ```sh
 cd ~/Sites/ccle
-ln -s local/ucla/config/shared_dev_moodle-config.php config.php
+ln -s local/ucla/config/shared_behat_moodle-config.php config.php
 cp -p config_private-dist.php config_private.php
 ```
+
+Note that the configuration file linked to should be "shared_behat_moodle-config.php" when running Behat tests. 
 
 4. Edit `config_private.php` and set/add the following:
 
