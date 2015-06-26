@@ -63,7 +63,7 @@ mkdir -m 777 /Applications/MAMP/data/behat
 2. Link the newly created Moodle code to MAMP.
 
 ```sh
-ln -s ~/Sites/ccle /Applications/MAMP/ccle
+ln -s ~/Sites/ccle /Applications/MAMP/htdocs/ccle
 ```
 
 3. Setup the configuration file for Moodle.
