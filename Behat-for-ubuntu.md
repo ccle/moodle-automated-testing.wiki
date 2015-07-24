@@ -63,6 +63,7 @@ In your `~/Projects/ccle/moodle` folder, run `ln -s local/ucla/config/shared_beh
 You will need to add the following configs to your `config_private.php`:
 
 ```sh
+$CFG->behat_wwwroot = 'http://127.0.0.1/ccle';
 $CFG->behat_prefix = 'bht_';
 $CFG->behat_dataroot = '/opt/moodledata/behat';
 $CFG->behat_switchcompletely = true;
@@ -75,15 +76,12 @@ You will need to set up a database and config file.  I've found it easier to sim
 That Moodle sql dump requires that your Moodle `config_private.php` file contains this salt `$CFG->passwordsaltmain = 'a_very_long_salt_string';`.  The file should also contain `$CFG->wwwroot = 'http://localhost/ccle'`.  Your config should look something like:
 
 ```php
-$CFG->wwwroot   = 'http://localhost:8080/moodle';
 $CFG->wwwroot   = 'http://localhost/ccle';
 $CFG->dataroot  = '/opt/moodledata';
 $CFG->admin     = 'admin';
 $CFG->directorypermissions = 0777;
 $CFG->passwordsaltmain = 'a_very_long_salt_string';
 ```
-
-The SQL dump is updated for Moodle 2.5.2, so if you're running that codebase you will not have to run any site upgrades.
 
 ### Installing composer
 
