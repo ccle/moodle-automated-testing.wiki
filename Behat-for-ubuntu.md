@@ -54,7 +54,7 @@ Edit your Apache config file with `vim /etc/apache2/apache2.conf`. Find the part
 ```
 At the very end of the `apache2.conf` file, add the line `Alias /ccle /path/to/your/moodle/directory`. The path to your moodle directory will likely look something like `/home/yourname/Projects/ccle/moodle`.
 
-Restart Apache with `sudo service apache2 restart`. You may see the error `AH00558: apache2: Could not reliably determine the server's fully qualified domain name...`, but this is just a warning. As long as you receive an [OK] message, you will now be able to access this site on `localhost/sites/moodle`.
+Restart Apache with `sudo service apache2 restart`. You may see the error `AH00558: apache2: Could not reliably determine the server's fully qualified domain name...`, but this is just a warning. As long as you receive an [OK] message, you will now be able to access this site on `http://localhost/moodle`.
 
 ### Behat config
 
