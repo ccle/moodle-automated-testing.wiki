@@ -1,8 +1,3 @@
-## Jenkins
-Automate your tests like a pro. Learn how to set up a [[Jenkins server]] in a RedHat/CentOS environment.
-
-Once you have that going, learn how to create a [[Jenkins Moodle job]]
-
 ## Behat
 
 ### Setting up a local Behat environment
@@ -21,3 +16,8 @@ Run the Moodle Behat scripts on your local development environment.
 * [[Writing your first custom step]]
 * [[CCLE BDD]]
 * [[UCLA specific steps]]
+
+## Jenkins
+Only for Continuous Integration Servers. Automate your tests like a pro. Learn how to set up a [[Jenkins server]] in a RedHat/CentOS environment.
+
+Once you have that going, learn how to create a [[Jenkins Moodle job]]
