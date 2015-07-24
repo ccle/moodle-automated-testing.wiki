@@ -66,7 +66,6 @@ You will need to add the following configs to your `config_private.php`:
 $CFG->behat_wwwroot = 'http://127.0.0.1/ccle';
 $CFG->behat_prefix = 'bht_';
 $CFG->behat_dataroot = '/opt/moodledata/behat';
-$CFG->behat_switchcompletely = true;
 ```
 
 ### Setting up Moodle
