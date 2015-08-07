@@ -88,7 +88,7 @@ $CFG->dataroot  = '/Applications/MAMP/data/ccle';
 5. Create the `ccle` database.
 
 ```sh
-mysql -u root --password=root --execute="CREATE DATABASE ccle DEFAULT CHARACTER SET utf8 COLLATE utf8_bin;"
+mysql -u root --password=root --execute="CREATE DATABASE ccle DEFAULT CHARACTER SET utf8 COLLATE utf8_unicode_ci;"
 mysql -u root --password=root --execute="GRANT ALL PRIVILEGES ON ccle.* TO 'ccle'@'localhost' IDENTIFIED BY 'test'; FLUSH PRIVILEGES;"
 ```
 
