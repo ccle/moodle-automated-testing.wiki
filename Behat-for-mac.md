@@ -101,7 +101,7 @@ Assuming you have a site that's now working, add the following to your `config_p
 ```php
 $CFG->behat_prefix = 'bht_';
 $CFG->behat_dataroot = '/Applications/MAMP/data/behat';
-$CFG->behat_wwwroot = 'http://127.0.0.1/ccle';
+$CFG->behat_wwwroot = 'http://127.0.0.1:8888/ccle';
 $CFG->behat_switchcompletely = true;
 ```
 
