@@ -1,4 +1,4 @@
-## Setting up Behat environment for Ubuntu 12.04
+## Setting up Behat environment for Ubuntu
 
 In order to run the Moodle Behat scripts, you will need to set up a full LAMP stack in Ubuntu.  This will mostly be about running a few commands and changing some permissions.
 
@@ -10,7 +10,7 @@ You will need Apache + MySQL + PHP.  Some of these may already exist on your sys
 sudo apt-get install apache2 mysql-common php5 phpmyadmin libapache2-mod-php5 php5-mcrypt
 ```
 
-During the install process you will be asked to set up passwords for your `mysql` root user.  This password will be required by `phpmyadmin` during its install process.  You will also need it to access your server.
+During the install process you will be asked to set up passwords for your `mysql` root user.  This password will be required by `phpmyadmin` during its install process.  You will also need it to access your server. If you need to reset your `mysql` root user password, please read: https://dev.mysql.com/doc/refman/5.5/en/resetting-permissions.html
 
 This will install most of the dependencies.  Moodle might require some extra PHP modules which can usually be installed by running `sudo apt-get install php-module-name`.
 
@@ -25,7 +25,8 @@ On the [Selenium downloads](http://docs.seleniumhq.org/download/) page, download
 Apache will set its document root folder in `/var/www`, so we'll set up a soft link so that you can keep the Moodle project in your home folder.
 
 ```sh
-cd ~/Projects/ccle
+cd ~/Projects
+git clone git://github.com/rlorenzo/puppet-lamp.git behat-ccle 
 sudo mkdir /opt
 cd /opt
 sudo mkdir moodledata
@@ -35,11 +36,11 @@ sudo chown www-data:www-data moodledata
 
 This creates the moodledata directory and makes the `www-data` user the owner.  This will let Apache write to that folder later.
 
-Now that you have a site in your home folder, you'll need to let Apache access it.  You do this by creating creating a soft link in the `/var/www folder` to your `ccle` folder:
+Now that you have a site in your home folder, you'll need to let Apache access it.  You do this by creating creating a soft link in the `/var/www folder` to your `behat-ccle` folder:
 
 ```sh
 cd /var/www
-sudo ln -s /home/alfonso/Projects/ccle/
+sudo ln -s /home/alfonso/Projects/behat-ccle/
 ```
 ### Apache config
 
@@ -52,13 +53,13 @@ Edit your Apache config file with `vim /etc/apache2/apache2.conf`. Find the part
         Require all granted
 </Directory>
 ```
-At the very end of the `apache2.conf` file, add the line `Alias /ccle /path/to/your/moodle/directory`. The path to your moodle directory will likely look something like `/home/yourname/Projects/ccle/moodle`.
+At the very end of the `apache2.conf` file, add the line `Alias /ccle /path/to/your/moodle/directory`. The path to your moodle directory will likely look something like `/home/yourname/Projects/behat-ccle`.
 
 Restart Apache with `sudo service apache2 restart`. You may see the error `AH00558: apache2: Could not reliably determine the server's fully qualified domain name...`, but this is just a warning. As long as you receive an [OK] message, you will now be able to access this site on `http://localhost/ccle`.
 
 ### Behat config
 
-In your `~/Projects/ccle/moodle` folder, run `ln -s local/ucla/config/shared_behat_moodle-config.php config.php` to link the two files.
+In your `~/Projects/behat-ccle` folder, run `ln -s local/ucla/config/shared_behat_moodle-config.php config.php` to link the two files.
 
 You will need to add the following configs to your `config_private.php`:
 
@@ -87,7 +88,7 @@ $CFG->passwordsaltmain = 'a_very_long_salt_string';
 To install composer, do the following:
 
 ```sh
-cd ~/Projects/ccle/moodle
+cd ~/Projects/behat-ccle/moodle
 curl -sS http://getcomposer.org/installer | php
 ```
 
