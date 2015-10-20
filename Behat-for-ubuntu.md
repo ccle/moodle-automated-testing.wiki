@@ -14,8 +14,6 @@ During the install process you will be asked to set up passwords for your `mysql
 
 This will install most of the dependencies.  Moodle might require some extra PHP modules which can usually be installed by running `sudo apt-get install php-module-name`.
 
-These instructions assume you have already configured your Vagrant VM and imported a database dump as per [the VM setup instructions](https://github.com/rlorenzo/puppet-lamp/blob/master/README.md). You do not need to have done steps 4 and 5 of the 'Setup CCLE version of Moodle' section.
-
 ### Download & Run Selenium
 
 On the [Selenium downloads](http://docs.seleniumhq.org/download/) page, download Selenium Server. In a separate terminal, navigate to your Downloads folder and run `java -jar <selenium jar download>` to start Selenium. Selenium must be running when you want to run Behat tests.
