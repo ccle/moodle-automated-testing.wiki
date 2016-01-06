@@ -103,3 +103,10 @@ Acceptance tests environment enabled, to run the tests use:
 ```
 
 If you run into problems, try restarting the Apache server `sudo service apache2 restart`. Also be sure that Selenium is running.
+
+### Troubleshooting
+If you see error messages that say "This is not a behat site!" try running 
+```sh
+php admin/tool/behat/cli/util.php --drop
+```
+and then running the init step again.
