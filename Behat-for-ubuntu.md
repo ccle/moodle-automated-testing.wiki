@@ -24,7 +24,9 @@ Apache will set its document root folder in `/var/www`, so we'll set up a soft l
 
 ```sh
 cd ~/Projects
-git clone git@github.com/ucla/moodle.git behat-ccle 
+git clone git@github.com:ucla/moodle.git behat-ccle
+cd behat-ccle
+git submodule init && git submodule update 
 sudo mkdir /opt
 cd /opt
 sudo mkdir moodledata
