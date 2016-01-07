@@ -110,3 +110,9 @@ If you see error messages that say "This is not a behat site!" try running
 php admin/tool/behat/cli/util.php --drop
 ```
 and then running the init step again.
+
+If FireFox and Selenium are not running, you might have incompatible versions. As of this writing, a known working combination would be: Selenium 2.47.1 and FireFox 40.0.
+
+It is a good idea to turn off autoupdating for FireFox.
+
+If might need to revert to an older version of FireFox: https://ftp.mozilla.org/pub/firefox/releases/
