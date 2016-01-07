@@ -115,4 +115,20 @@ If FireFox and Selenium are not running, you might have incompatible versions. A
 
 It is a good idea to turn off autoupdating for FireFox.
 
-If might need to revert to an older version of FireFox: https://ftp.mozilla.org/pub/firefox/releases/
+You might need to revert to an older version of FireFox: https://ftp.mozilla.org/pub/firefox/releases/
+
+### Downgrading Firefox
+You will need to download the FireFox 40.0 tarball into the /tmp folder and extract it to the /opt folder. After extracting the tarball, the FireFox executable will be located in the /opt/firefox directory. 
+```sh
+wget https://ftp.mozilla.org/pub/firefox/releases/40.0/linux-x86_64/en-US/firefox-40.0.tar.bz2 -P /tmp
+sudo tar -xjf /tmp/firefox-40.0.tar.bz2 -C /opt
+```
+In order for Selenium to find the FireFox executable, you will need to create a symbolic link in the /usr/bin directory to the new FireFox executable. 
+```sh
+sudo ln -s /opt/firefox/firefox /usr/bin/firefox
+```
+Optionally, if you would like the FireFox icon to show up in the Launcher, you will need to download the FireFox icon and a corresponding .desktop file.
+```sh
+sudo wget http://people.mozilla.org/~faaborg/files/shiretoko/firefoxIcon/firefox-512-noshadow.png -O /opt/firefox/icons/firefox-esr-icon.png 
+sudo wget https://www.dropbox.com/s/0bpbe3wsruixmlx/firefox-esr.desktop -O /usr/share/applications/firefox-esr.desktop 
+```
