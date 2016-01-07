@@ -114,6 +114,10 @@ and then running the init step again.
 If FireFox and Selenium are not running, you might have incompatible versions. As of this writing, a known working combination would be: Selenium 2.47.1 and FireFox 40.0.
 
 It is a good idea to turn off autoupdating for FireFox.
+1. Select the Menu button in the upper-right corner, then choose “Options“.
+2. Select “Advanced“.
+3. Choose the “Update” tab.
+4. Select "Never check for updates"
 
 You might need to revert to an older version of FireFox: https://ftp.mozilla.org/pub/firefox/releases/
 
