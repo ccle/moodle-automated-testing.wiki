@@ -136,3 +136,4 @@ Optionally, if you would like the FireFox icon to show up in the Launcher, you w
 sudo wget http://people.mozilla.org/~faaborg/files/shiretoko/firefoxIcon/firefox-512-noshadow.png -O /opt/firefox/icons/firefox-esr-icon.png 
 sudo wget https://www.dropbox.com/s/0bpbe3wsruixmlx/firefox-esr.desktop -O /usr/share/applications/firefox-esr.desktop 
 ```
+Then turn off automatic updates: https://support.mozilla.org/en-US/kb/update-firefox-latest-version#Configuring_update_options
