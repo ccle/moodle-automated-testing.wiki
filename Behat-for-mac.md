@@ -5,6 +5,8 @@ This guide will require you to download [Moodle4Mac](http://download.moodle.org/
 ### Setting up MAMP
 Go to [Moodle4Mac](http://download.moodle.org/macosx/) and download the MAMP version of Moodle you are developing for and install like any other OSX app. Then start running the MAMP application. You may get a notice saying that the application is from an unrecognized developer. To get pass this message, right click the application and click "Open", then "Okay" on the message that appears.
 
+You may also want to turn off the OpCache for MAMP because there might be a delay between making a change in your code and it taking effect. Click on "Preferences" > "PHP" and then set "Cache" to "Off".
+
 ### Adding PHP and MySQL to path
 
 To make it easier to access MAMP's PHP and MySQL binaries via command line, we'll add them to our system path.  This is so that you can type `php foobar.php` instead of `/Applications/MAMP/bin/php/php5.5.3/bin/php foobar.php` while you're running your Behat scripts.  In your `~/.bash_profile` ([you may need to create it](https://discussions.apple.com/message/20528074#20528074)) add the following:
