@@ -7,7 +7,7 @@ In order to run the Moodle Behat scripts, you will need to set up a full LAMP st
 You will need Apache + MySQL + PHP.  Some of these may already exist on your system, you can usually check with a `-v` param, example: `php -v`.  If you get an error, then you'll need to install it.
 
 ```sh
-sudo apt-get install apache2 mysql-common php5 phpmyadmin libapache2-mod-php5 php5-mcrypt
+sudo apt-get install apache2 mysql-common mysql-server php5 phpmyadmin libapache2-mod-php5 php5-mcrypt
 ```
 
 During the install process you will be asked to set up passwords for your `mysql` root user.  This password will be required by `phpmyadmin` during its install process.  You will also need it to access your server. If you need to reset your `mysql` root user password, please read: https://dev.mysql.com/doc/refman/5.5/en/resetting-permissions.html
