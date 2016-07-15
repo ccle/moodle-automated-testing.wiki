@@ -88,7 +88,7 @@ $CFG->passwordsaltmain = 'a_very_long_salt_string';
 To install composer, do the following:
 
 ```sh
-cd ~/Projects/behat-ccle/moodle
+cd ~/Projects/behat-ccle
 curl -sS http://getcomposer.org/installer | php
 ```
 
